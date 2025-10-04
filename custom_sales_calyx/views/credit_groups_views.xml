@@ -1,0 +1,69 @@
+<odoo>
+    <data>
+        <!-- Extensión del formulario de Contactos para Control de Crédito -->
+        <record id="view_partner_form_credit_control_custom_calyx" model="ir.ui.view">
+            <field name="name">res.partner.form.credit.control.custom.calyx</field>
+            <field name="model">res.partner</field>
+            <field name="inherit_id" ref="base.view_partner_form" />
+            <field name="arch" type="xml">
+                <!-- Insertamos nuestro grupo dentro de la página Sales & Purchase -->
+                <xpath expr="//page[@name='sales_purchases']" position="inside">
+                    <group string="Control de Crédito">
+                        <field name="has_credit_control" />
+                        <field name="credit_group_ids"
+                            widget="many2many_tags"
+                            attrs="{'invisible':[('has_credit_control','=',False)]}" />
+                    </group>
+                </xpath>
+            </field>
+        </record>
+
+        <!-- Vista tree del modelo credit.group -->
+        <record id="view_credit_group_tree" model="ir.ui.view">
+            <field name="name">credit.group.tree</field>
+            <field name="model">credit.group</field>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="name" />
+                    <field name="code" />
+                    <field name="sale_channel_id" />
+                    <field name="global_credit" />
+                    <field name="credit_used" />
+                    <field name="credit_available" />
+                </tree>
+            </field>
+        </record>
+
+        <!-- Vista form del modelo credit.group -->
+        <record id="view_credit_group_form" model="ir.ui.view">
+            <field name="name">credit.group.form</field>
+            <field name="model">credit.group</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group>
+                            <field name="name" />
+                            <field name="code" />
+                            <field name="sale_channel_id" />
+                            <field name="global_credit" />
+                            <field name="credit_used" readonly="1" />
+                            <field name="credit_available" readonly="1" />
+                        </group>
+
+                        <notebook>
+                            <page string="Clientes asociados">
+                                <field name="partner_ids">
+                                    <tree>
+                                        <field name="name" />
+                                        <field name="email" />
+                                        <field name="phone" />
+                                    </tree>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,17 @@
+<odoo>
+    <data>
+        <!-- Acción para abrir los grupos de crédito -->
+        <record id="action_credit_group" model="ir.actions.act_window">
+            <field name="name">Grupos de Crédito</field>
+            <field name="res_model">credit.group</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+        <!-- Menú Grupos de Crédito dentro de Configuración de Ventas -->
+        <menuitem id="menu_credit_group_root"
+                  name="Grupos de Crédito"
+                  parent="sale.menu_sale_config"
+                  sequence="20"
+                  action="action_credit_group"/>
+    </data>
+</odoo>

@@ -1,0 +1,46 @@
+<odoo>
+    <data>
+        <record id="view_picking_form_inherit_custom_sales_calyx" model="ir.ui.view">
+            <field name="name">stock.picking.form.inherit.custom.sales.calyx</field>
+            <field name="model">stock.picking</field>
+            <field name="inherit_id" ref="stock.view_picking_form" />
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='origin']" position="after">
+                    <field name="sale_channel_id" />
+                </xpath>
+            </field>
+        </record>
+
+        <record id="view_picking_tree_inherit_channel" model="ir.ui.view">
+            <field name="name">stock.picking.tree.inherit.channel</field>
+            <field name="model">stock.picking</field>
+            <field name="inherit_id" ref="stock.vpicktree" />
+            <field name="arch" type="xml">
+                <xpath expr="//tree" position="inside">
+                    <field name="sale_channel_id" />
+                </xpath>
+            </field>
+        </record>
+
+        <record id="view_picking_search_inherit_channel" model="ir.ui.view">
+            <field name="name">stock.picking.search.inherit.channel</field>
+            <field name="model">stock.picking</field>
+            <field name="inherit_id" ref="stock.view_picking_internal_search" />
+            <field name="arch" type="xml">
+                <xpath expr="//search" position="inside">
+                    <field name="sale_channel_id" />
+                </xpath>
+
+                <xpath expr="//filter" position="after">
+                    <filter string="Canal de Venta" name="filter_by_sale_channel"
+                        domain="[('sale_channel_id','!=',False)]" />
+                </xpath>
+                <xpath expr="//filter" position="after">
+                    <filter string="Por Canal de Venta" name="group_by_sale_channel"
+                        context="{'group_by':'sale_channel_id'}" />
+                </xpath>
+            </field>
+        </record>
+
+    </data>
+</odoo>

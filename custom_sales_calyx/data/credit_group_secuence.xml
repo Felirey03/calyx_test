@@ -1,0 +1,12 @@
+<odoo>
+    <data noupdate="1">
+        <record id="seq_credit_group_code" model="ir.sequence">
+            <field name="name">Código Grupo de Crédito</field>
+            <field name="code">credit.group.code</field>
+            <field name="prefix">CG-</field>
+            <field name="padding">4</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+        </record>
+    </data>
+</odoo>

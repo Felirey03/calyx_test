@@ -1,0 +1,29 @@
+<odoo>
+    <data>
+        <record id="view_order_form_inherit_custom_sales_calyx" model="ir.ui.view">
+            <field name="name">sale.order.form.inherit.custom.sales.calyx</field>
+            <field name="model">sale.order</field>
+            <field name="inherit_id" ref="sale.view_order_form" />
+            <field name="arch" type="xml">
+                <!-- Canal de venta -->
+                <xpath expr="//field[@name='partner_id']" position="after">
+                    <field name="sale_channel_id" required="1" />
+                </xpath>
+
+                <!-- Almacen de entrega -->
+                <xpath expr="//field[@name='sale_channel_id']" position="after">
+                    <field name="warehouse_id" string="Almacén de entrega" />
+                </xpath>
+
+                <!-- Campo Credito -->
+                <xpath expr="//field[@name='warehouse_id']" position="after">
+                    <field name="credit_status" widget="badge" readonly="1"
+                        decoration-success="credit_status== 'available'"
+                        decoration-danger="credit_status== 'blocked'"
+                        decoration-info="credit_status== 'no_limit'" />
+                </xpath>
+
+            </field>
+        </record>
+    </data>
+</odoo>

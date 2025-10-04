@@ -1,0 +1,24 @@
+<odoo>
+    <data>
+        <!-- Accion -->
+        <record id="action_sales_channels" model="ir.actions.act_window">
+            <field name="name">Canales de Venta</field>
+            <field name="res_model">sales.channels</field>
+            <field name="view_mode">tree,form</field>
+            <field name="context">{'search_default_active': 1}</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Crea tu primer canal de venta
+                </p>
+            </field>
+        </record>
+
+        <!-- Menu -->
+        <menuitem id="menu_sales_channels"
+                  name="Canales de Venta"
+                  parent="sale.menu_sale_config"
+                  action="action_sales_channels"
+                  groups="sales_team.group_sale_manager"
+                  sequence="20"/>
+    </data>
+</odoo>

@@ -1,0 +1,22 @@
+<odoo>
+    <data>
+        <!-- Permisos de acceso al modelo credit.group -->
+        <record id="access_credit_group_user" model="ir.model.access">
+            <field name="name">credit.group user</field>
+            <field name="model_id" ref="model_credit_group"/>
+            <field name="group_id" ref="base.group_user"/>
+            <field name="perm_read" eval="1"/>
+            <field name="perm_write" eval="1"/>
+            <field name="perm_create" eval="1"/>
+            <field name="perm_unlink" eval="0"/>
+        </record>
+
+        <!-- Permisos para el campo credit_group_ids en res.partner -->
+        <record id="res_partner_credit_rule" model="ir.rule">
+            <field name="name">Res Partner Credit Control Rule</field>
+            <field name="model_id" ref="base.model_res_partner"/>
+            <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+        </record>
+    </data>
+</odoo>

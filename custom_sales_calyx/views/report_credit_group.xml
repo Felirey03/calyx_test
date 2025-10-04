@@ -1,0 +1,90 @@
+<odoo>
+    <template id="report_credit_group_template">
+        <t t-call="web.basic_layout">
+            <t t-foreach="docs" t-as="group">
+                <h2><t t-esc="group.name" /></h2>
+                <p>Canal de Venta: <t t-esc="group.sale_channel_id.name" /></p>
+
+                <h3>Clientes asociados</h3>
+                <table class="table table-sm">
+                    <thead>
+                        <tr>
+                            <th>Nombre</th>
+                            <th>Documento</th>
+                            <th>Teléfono</th>
+                            <th>Email</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <t t-foreach="group.partner_ids" t-as="client">
+                            <tr>
+                                <td><t t-esc="client.name" /></td>
+                                <td><t t-esc="client.vat" /></td>
+                                <td><t t-esc="client.phone" /></td>
+                                <td><t t-esc="client.email" /></td>
+                            </tr>
+                        </t>
+                    </tbody>
+                </table>
+
+                <h3>Órdenes de venta</h3>
+                <table class="table table-sm">
+                    <thead>
+                        <tr>
+                            <th>Cliente</th>
+                            <th>Número</th>
+                            <th>Fecha</th>
+                            <th>Importe total</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <t t-foreach="group.partner_ids" t-as="client">
+                            <t t-foreach="client.sale_order_ids" t-as="so">
+                                <tr>
+                                    <td><t t-esc="client.name" /></td>
+                                    <td><t t-esc="so.name" /></td>
+                                    <td><t t-esc="so.date_order" /></td>
+                                    <td><t t-esc="so.amount_total" /></td>
+                                </tr>
+                            </t>
+                        </t>
+                    </tbody>
+                </table>
+
+                <h3>Facturas</h3>
+                <table class="table table-sm">
+                    <thead>
+                        <tr>
+                            <th>Cliente</th>
+                            <th>Número</th>
+                            <th>Fecha</th>
+                            <th>Importe adeudado</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <t t-foreach="group.partner_ids" t-as="client">
+                            <t t-foreach="client.invoice_ids.filtered(lambda i: i.state in ('open','partial'))" t-as="inv">
+                                <tr>
+                                    <td><t t-esc="client.name" /></td>
+                                    <td><t t-esc="inv.name" /></td>
+                                    <td><t t-esc="inv.invoice_date" /></td>
+                                    <td><t t-esc="inv.amount_residual" /></td>
+                                </tr>
+                            </t>
+                        </t>
+                    </tbody>
+                </table>
+
+            </t>
+        </t>
+    </template>
+
+    <record id="report_credit_group" model="ir.actions.report">
+        <field name="name">Reporte de Crédito</field>
+        <field name="model">credit.group</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">custom_sales_calyx.report_credit_group_template</field>
+        <field name="report_file">custom_sales_calyx.report_credit_group_template</field>
+        <field name="print_report_name">'Grupo de Crédito - %s' % (object.name)</field>
+    </record>
+</odoo>

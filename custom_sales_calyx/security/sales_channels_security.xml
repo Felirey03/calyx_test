@@ -1,0 +1,32 @@
+<odoo>
+    <data>
+        <!-- Grupo para administradores de canales de venta -->
+        <record id="group_sales_channels_admin" model="res.groups">
+            <field name="name">Sales Channels Administrator</field>
+            <field name="category_id" ref="base.module_category_sales_sales"/>
+            <field name="implied_ids" eval="[(4, ref('sales_team.group_sale_manager'))]"/>
+        </record>
+
+        <!-- Permisos de acceso para el modelo -->
+        <record id="sales_channels_access_rule" model="ir.model.access">
+            <field name="name">sales.channels access for Sales Admin</field>
+            <field name="model_id" ref="model_sales_channels"/>
+            <field name="group_id" ref="group_sales_channels_admin"/>
+            <field name="perm_read" eval="1"/>
+            <field name="perm_write" eval="1"/>
+            <field name="perm_create" eval="1"/>
+            <field name="perm_unlink" eval="1"/>
+        </record>
+
+        <!-- Permisos adicionales para administradores de ventas -->
+        <record id="access_sales_channels_sale_manager" model="ir.model.access">
+            <field name="name">sales.channels sale manager access</field>
+            <field name="model_id" ref="model_sales_channels"/>
+            <field name="group_id" ref="sales_team.group_sale_manager"/>
+            <field name="perm_read" eval="1"/>
+            <field name="perm_write" eval="1"/>
+            <field name="perm_create" eval="1"/>
+            <field name="perm_unlink" eval="1"/>
+        </record>
+    </data>
+</odoo>
